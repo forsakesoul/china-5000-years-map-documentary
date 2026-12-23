@@ -1,11 +1,88 @@
+<div align="center">
+
 # 中国五千年：山河流转，文明长卷
 
-一部用程序绘制的历史地图纪录片：**22 分 57 秒**，1920×1080，34 个场景，中文解说与字幕。
-画面不是实拍素材，也不是静态史图，而是按历史快照逐年逐帧生成的古地图动画——羊皮纸底色、
-水墨晕渲地形、书法标注、疆域随时间衍化。
+[![许可证](https://img.shields.io/github/license/forsakesoul/china-5000-years-map-documentary)](LICENSE)
 
-成片与配音音轨体积超过 GitHub 单文件上限，未随仓库提供，按 [docs/使用说明.md](docs/使用说明.md)
-的步骤可完整重建。
+**用程序绘制的历史地图纪录片：22 分 57 秒，1920×1080，34 个场景，中文解说与字幕。**
+
+[快速上手](#快速上手) · [使用说明](docs/使用说明.md) · [来源与许可](CREDITS.md)
+
+</div>
+
+> [!WARNING]
+> 这是一部**历史概览**，不是疆界考证、逐年复原，也不是标准地图。正式出版、课堂严谨考证或商业公开发行前，应另行核验地图使用规范。
+
+画面不是实拍素材，也不是静态史图，而是按历史快照逐帧生成的古地图动画：羊皮纸底色、水墨晕渲地形、书法标注。解说由云端 TTS 合成，非真人录音。
+
+https://github.com/user-attachments/assets/fa44f96f-8937-45ea-91cf-957672e92f68
+
+上面是战国到秦统一的片段（约 77 秒）。成片与配音音轨体积超过 GitHub 单文件上限，未随仓库提供，按[使用说明](docs/使用说明.md#重新生成)的步骤可完整重建。
+
+## 画面
+
+<table>
+<tr>
+<td width="40%" valign="middle">
+
+### 唐：两张快照之间过渡
+
+场内从约 700 年过渡到约 800 年两张快照（图左、图右），河西一带由唐转入吐蕃。这不是盛唐最大版图，过渡是镜头处理，不表示疆界按直线推进。
+
+</td>
+<td width="60%">
+<img src="docs/images/tang-700-800.webp" alt="唐与吐蕃的两张画面对照：左为约 700 年，唐含河西走廊；右为约 800 年，河西已属吐蕃" width="100%">
+</td>
+</tr>
+<tr>
+<td width="40%" valign="middle">
+
+### 战国：就近分区示意
+
+数据集把多国合并为一个多边形，片中改用手绘的示意外围，再按就近分区标出各国位置，不是七国实际边界。
+
+</td>
+<td width="60%">
+<img src="docs/images/warring-states.webp" alt="战国场景：秦、赵、燕、齐、魏、韩、楚、越按分区上色" width="100%">
+</td>
+</tr>
+<tr>
+<td width="40%" valign="middle">
+
+### 西汉与匈奴：势力范围晕开
+
+游牧政权没有固定疆界，匈奴画成晕开的势力范围，不描边。
+
+</td>
+<td width="60%">
+<img src="docs/images/han-xiongnu.webp" alt="西汉中期场景：汉的疆域描边，北方匈奴为不描边的色块，虚线表示通往西域的路线" width="100%">
+</td>
+</tr>
+<tr>
+<td width="40%" valign="middle">
+
+### 水墨地形与书法标注
+
+羊皮纸底色上叠水墨晕渲地形，政权名用书法字体。图为南宋、金、西夏。
+
+</td>
+<td width="60%">
+<img src="docs/images/song-jin-xia.webp" alt="1200 年场景：南宋、金、西夏三块疆域与书法大字标注" width="100%">
+</td>
+</tr>
+<tr>
+<td width="40%" valign="middle">
+
+### 现代部分：只用无国界底图
+
+现代章节只画陆地轮廓、城市和联系线，不绘制现代主权范围。
+
+</td>
+<td width="60%">
+<img src="docs/images/modern-network.webp" alt="当代发展场景：无国界底图上的城市与铁路走廊虚线" width="100%">
+</td>
+</tr>
+</table>
 
 ## 内容结构
 
@@ -24,74 +101,56 @@
 | 元明清 | 20–27 | 蒙古诸汗国；行省；明；清代治理与近代转折 |
 | 现代 | 28–33 | 无国界底图上的城市与联系；片尾说明 |
 
-## 仓库结构
-
-```
-src/         渲染与音频脚本（现役管线）
-  map_style.py       地图渲染器：底图着色、疆域、标注、装饰、逐帧合成
-  map_scenes.py      34 个场景的图层配置 + 自检（python src/map_scenes.py）
-  render_film.py     逐帧渲染 → 拼接 → 配音、字幕、章节封装
-  export_text.py     由时间轴导出字幕 / 章节 / 解说文稿
-  cloud_voice.py     云端 TTS 重新合成解说（需自备 API Key）
-  audio_master.py    配音母带：逐句响度对齐 + EBU R128
-  cut_narration.py   一次性脚本：剪掉画面已表达的旁白，见「关于旁白」
-scripts/     素材下载（历史快照、地形瓦片）
-data/        story.json（分镜与解说）、timeline.json（逐句时间轴）、geography.json（自然地理标注）
-assets/      历史快照、陆地/河流矢量、高程瓦片、书法字体、许可原文、sources.json（来源与校验值）
-output/      交付件：成片、配音、字幕、章节、解说文稿（大文件不入库）
-docs/        使用说明
-work/        渲染中间产物（不入库）
-```
-
-## 快速开始
-
-```bash
-python -m pip install -r requirements.txt
-node scripts/download_assets.cjs      # 核对/补齐 assets/ 下的地图素材
-node scripts/download_terrain.cjs     # 核对/补齐地形瓦片
-python src/map_scenes.py              # 配置自检：快照与政权名必须真实存在
-python src/map_style.py --scene 15 --out work/预览.png     # 单帧预览
-python src/render_film.py --list      # 列出场景与时长
-python src/render_film.py --force     # 全片渲染（约 8 分钟）
-```
-
-渲染全片需要 `output/中文解说.wav` 与 `data/timeline.json`，两者时长必须一致，脚本会先校验。
-没有配音文件时，可先用 `--preview` 出无声片段，或用 `src/cloud_voice.py` 合成配音。
-
 ## 关于画面与史实
 
-这是一部**历史概览**，不是疆界考证、逐年复原，也不是标准地图。
-
-- **历史范围来自开放数据快照**：`assets/world_<年份>.geojson`（Historical Basemaps），
-  画面圆章标注所用年份。数据集本身仍在修订，上游也建议学术使用前与其他来源比对。
-- **数据缺失或明显不符史实处的处理**：用「就近分区」示意多国并立（画面注明「分区示意」），
-  或按通行画法（以谭其骧《中国历史地图集》为主要参照）手绘示意范围——见
-  `src/map_scenes.py` 的 `SHAPES`。涉及商、西周、春秋、战国秦与六国、统一后的秦、匈奴、
-  北宋、南宋、金、西夏、辽、明；另从元的范围扣除朝鲜半岛，为清补入台湾与喀什。
+- **历史范围来自开放数据快照**：`assets/world_<年份>.geojson`（Historical Basemaps），画面圆章标注画面对应的年份。数据集本身仍在修订，上游也建议学术使用前与其他来源比对。
+- **数据缺失或明显不符史实处**：用「就近分区」示意多国并立，或按通行画法（以谭其骧《中国历史地图集》为主要参照）手绘示意范围。
 - **游牧政权**没有固定疆界，画成向外晕开的势力范围，不描边。
 - **疆域边界的手绘起伏**只为观感，不代表边界走向。
-- **已做过的自检**：用 56 个有明确归属的地点（盘龙城、曾国、上郡、九原、辽东郡、海南、
-  邓州、沙州、黑水城、可敦城、宁夏镇、河套等）逐一核对上述示意范围，修正了不符之处。
-  该核对凭通行史实，未逐页比对原图，**不能替代历史地理专业审校**。
 - **文化中心、城市与交通流线**是明确标注的教学示意；流线表示方向，不表示逐站复原。
 - **现代章节**只使用无国界陆地轮廓与城市联系，不绘制现代主权范围。
-- 正式出版、课堂严谨考证或商业公开发行前，应另行核验地图使用规范。
+- **核对范围**：手绘示意范围用 56 个有明确归属的地点核对过并修正了不符之处；核对凭通行史实，未逐页比对原图，**不能替代历史地理专业审校**。
 
-## 关于旁白
+地点清单和手绘示意涉及的政权见[地图与史实边界](docs/使用说明.md#地图与史实边界)。
 
-解说共 167 句，由云端 TTS（CosyVoice2）合成后做母带处理，非真人录音。
-画面已用动态疆域表达的 5 句「取舍说明」，已从旁白、字幕与文稿中一并剪除；
-若用 TTS 重新合成，这几句会重新出现，需再跑一次 `src/cut_narration.py`。
+## 快速上手
 
-## 许可与来源
+做到渲出第一张预览图，不需要配音。
 
-- **本仓库代码**：GPL-3.0（见 [LICENSE](LICENSE)）。历史底图数据为 GPL-3.0，脚本保持兼容。
-- **第三方数据、字体与依赖库**的逐条来源、版本与校验值见 [CREDITS.md](CREDITS.md)，
-  文件级 sha256 见 [assets/sources.json](assets/sources.json)。
+- Python ≥ 3.12（本片在 3.13.12 上渲染）。
+- 正文字体默认用 macOS 自带的宋体；其他系统用环境变量 `MAP_SERIF` 指向一个中文宋体字体文件（Linux、Windows 未实测）。
+
+在仓库根目录执行（`python3.12` 可换成更高版本）：
+
+```bash
+python3.12 -m venv work/venv          # 虚拟环境放在已忽略的 work/ 里
+source work/venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pip install fonttools       # 书法字体缺字时回退宋体需要
+python src/map_scenes.py              # 配置自检，末行应为 CHECK PASS
+python src/map_style.py --scene 15 --out work/预览.png     # 单帧预览
+```
+
+打开 `work/预览.png` 就能看到唐代场景。地图素材已随仓库提供，缺失时见[素材](docs/使用说明.md#1-素材)。
+
+渲染全片需要先有配音（仓库不含音轨），备好后运行 `python src/render_film.py --force`（约 8 分钟），步骤见[重新生成](docs/使用说明.md#重新生成)。
 
 ## 已知限制
 
 - 陆地轮廓与河道取现代矢量，未复原各历史时期的海岸线与河道变迁。
 - 地形高程取 Terrarium z5（约 4km/像素），只用于晕渲质感，不代表精细地形。
 - 场景内两张快照之间的淡入淡出是镜头过渡，不表示疆界按直线推进。
-- 书法字体缺字时自动回退到系统宋体。
+- 书法字体缺字时回退到系统宋体，这项回退需要另装 `fonttools`。
+
+## 文档
+
+| 文档 | 内容 |
+|---|---|
+| [使用说明](docs/使用说明.md) | 交付内容、环境、素材、配音、全片渲染、目录结构、史实边界 |
+| [来源与许可](CREDITS.md) | 数据、字体、依赖库与参考文献 |
+
+## 许可与来源
+
+- **本仓库代码**：GPL-3.0（见 [LICENSE](LICENSE)）。历史底图数据为 GPL-3.0，脚本保持兼容。
+- **第三方数据、字体与依赖库**的逐条来源、版本与校验值见 [CREDITS.md](CREDITS.md)，
+  文件级 sha256 见 [assets/sources.json](assets/sources.json)。
